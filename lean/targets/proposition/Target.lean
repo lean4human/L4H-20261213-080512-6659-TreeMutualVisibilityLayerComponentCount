@@ -31,7 +31,7 @@ def MVTreeCount.reconfiguration (H : SimpleGraph V) :
 
 def MVTreeCount.Layer (H : SimpleGraph V) (k : ℕ) :
     SimpleGraph {S : MVTreeCount.Configuration H // S.val.card = k} :=
-  (MVTreeCount.reconfiguration H).induce {S | S.val.card = k}
+  (MVTreeCount.reconfiguration H).induce {S : MVTreeCount.Configuration H | S.val.card = k}
 
 abbrev MVTreeCount.ConnectedCore (H : SimpleGraph V) :=
   {K : Set V // K.Nonempty ∧ (H.induce K).Preconnected}

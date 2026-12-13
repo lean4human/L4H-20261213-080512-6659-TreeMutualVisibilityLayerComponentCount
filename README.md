@@ -34,6 +34,38 @@ For $k\ge 0$, the layer of size $k$ has all such $S$ of cardinality $k$ as verti
 
 Each isolated configuration counts as one component. The paper names layers for feasible sizes. In the formula, any size with no configurations is treated as an empty graph and contributes zero components.
 
+## Source attribution
+
+Authors: Julián A. Fresán-Figueroa, Ilán A. Goldfeder, Aldo Lozano-Piña
+
+Location: Section seven, final paragraph, opening question about using the active-branch decomposition to count the components of layers in trees.
+
+Fresán-Figueroa, Goldfeder and Lozano-Piña describe the connected component of a given configuration through the active-branch decomposition. Trureturing gives the coefficient formula for the total count by indexing all components using connected cores and neighbor choices.
+
+Previous manuscript commit: `d1d66da5232c7816bb119bb17c84871d4148af38`
+
+## 中文题面
+
+能否利用活跃分支分解，求出有限树的各个固定基数互可见层的连通分支数？证明树 $T$ 的大小为 $k$ 的层的连通分支数由下式给出。
+
+$$
+[X^k]\left(1+X+\mathbf{1}_{\{|V(T)|\ge 2\}}X^2+
+\sum_{K}\prod_{v\in K}\sum_{j=a_K(v)}^{m_K(v)}
+\binom{m_K(v)}{j}X^j\right).
+$$
+
+其中 $[X^k]$ 表示提取 $X^k$ 的系数，$K$ 遍历在 $T$ 中诱导出连通子图的所有非空顶点集。对 $v\in K$，记 $N_T(v)$ 为其邻点集，并令
+
+$$
+d_K(v)=|N_T(v)\cap K|,\qquad m_K(v)=|N_T(v)\setminus K|,\qquad
+a_K(v)=\begin{cases}
+3-d_K(v),&d_K(v)\le 1,\\
+0,&d_K(v)\ge 2.
+\end{cases}
+$$
+
+下限大于上限时，内层和为零。当 $T$ 至少有两个顶点时，指示量取一，否则取零。
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
