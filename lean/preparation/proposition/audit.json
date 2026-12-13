@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A one-vertex tree is included. An empty vertex type cannot satisfy tree connectedness.",
+      "clause": "tree-domain",
+      "conclusion": "For each such tree and size the conclusion is an equality between the actual component count and a specified coefficient.",
+      "definitions": "The simple graph encodes undirected adjacency without loops. The tree predicate supplies connectedness and acyclicity.",
+      "dependencies": "The finite graph and tree predicates are from Mathlib. Decidable equality is used to model configurations by finite sets.",
+      "hypotheses": "Finiteness comes from the finite type instance, and tree connectedness supplies a vertex even though there is no separate nonempty type binder.",
+      "nonvacuity": "The simple graph on one vertex satisfies the hypotheses and has a nonempty layer of size one.",
+      "quantifiers": "The proposition quantifies over every finite vertex type, every simple graph on it that is a tree, and every natural layer size.",
+      "scope_and_credit": "Section two supplies the graph conventions, and the first question in the final paragraph of section seven specializes the host to trees.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The distinct-pair condition is vacuous for the empty set and for singleton sets.",
+      "clause": "mutual-visibility",
+      "conclusion": "The support condition allows the endpoints of the geodesic and excludes every other configuration vertex from its interior.",
+      "definitions": "A walk of length equal to graph distance is a geodesic. In a tree it traces the unique path between its two endpoints.",
+      "dependencies": "The formalization uses Mathlib walks, distance, walk support and finite-set membership.",
+      "hypotheses": "Both endpoints belong to the configuration and are distinct. The host in the main proposition is a finite nonempty tree.",
+      "nonvacuity": "On the three-vertex path the two endpoints form a visible set, while the full vertex set fails visibility.",
+      "quantifiers": "Every pair of distinct vertices in the same finite set must admit the stated path, with the support condition quantified over every vertex on it.",
+      "scope_and_credit": "Section two of the paper defines mutual visibility by a geodesic avoiding every other selected vertex. Uniqueness specializes it to trees.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty configuration belongs to the layer of size zero. A size without a feasible configuration yields an empty vertex subtype.",
+      "clause": "layer-vertices",
+      "conclusion": "The layer contains all and only visible configurations of the selected size, with the full induced adjacency.",
+      "definitions": "The vertex subtype is the cardinality-restricted configuration type, and the induced graph inherits edges from reconfiguration.",
+      "dependencies": "The layer uses the previously defined visible configuration type and the Mathlib graph induction operation.",
+      "hypotheses": "Membership requires visibility and equality of the finite-set cardinality with the chosen size. No mobility is assumed.",
+      "nonvacuity": "A singleton in any host tree gives a vertex in the layer of size one.",
+      "quantifiers": "For each natural layer size the subtype ranges over all mutual-visibility configurations with that exact cardinality.",
+      "scope_and_credit": "The induced layer is the object defined in section two. Section seven asks for its connected component count in trees.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The graph is loopless. When no slide is possible the configuration persists as an isolated vertex.",
+      "clause": "sliding-edges",
+      "conclusion": "Induced edges are precisely legal slides along host edges with the destination unoccupied in the starting configuration.",
+      "definitions": "The two one-element set differences identify the departure and destination and the host edge makes the replacement a single slide.",
+      "dependencies": "The mixed move definition appears in full reconfiguration and is restricted by the equal-cardinality subtype in the layer definition.",
+      "hypotheses": "Both configurations already have equal cardinality and are visible. A one-element symmetric difference would change cardinality and is impossible within the layer.",
+      "nonvacuity": "In the layer of size one of the two-vertex tree, the two singleton configurations are joined by the host edge.",
+      "quantifiers": "For a fixed layer size the adjacency test ranges over pairs of its vertices and existentially chooses the removed and added host vertices.",
+      "scope_and_credit": "Section two defines both types of reconfiguration moves and explicitly places token sliding within a layer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton is connected and is included. The empty set is excluded from the core sum.",
+      "clause": "connected-core-index",
+      "conclusion": "Each eligible subset is used once as a core index. Distinct subsets are distinct indices even when they induce isomorphic subgraphs.",
+      "definitions": "Core indices are vertex sets with nonemptiness and induced preconnectedness. Together those predicates express connectedness of the induced graph.",
+      "dependencies": "The formal sum uses the connected-core subtype and an inner product indexed by the subtype of vertices in that core.",
+      "hypotheses": "All core vertices belong to the finite host, so the set of eligible core indices and each local product are finite.",
+      "nonvacuity": "The central vertex of a three-leaf star gives an eligible singleton core.",
+      "quantifiers": "The outer sum ranges over all nonempty host vertex subsets whose induced subgraph is preconnected, and each core factor ranges over the vertices of its particular subset.",
+      "scope_and_credit": "The core index is part of the coefficient formula recorded for the original counting question. The paper supplies the active-branch decomposition for a given configuration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Internal degree zero arises for a singleton core. Degree one describes a leaf of a nonsingleton core, and degree two already lies in the second branch.",
+      "clause": "degrees-and-attachment-minimum",
+      "conclusion": "A core vertex of internal degree zero requires three outside neighbors, one of degree one requires two, and one of degree at least two has cutoff zero.",
+      "definitions": "Filtering host vertices by adjacency and membership in the core gives the internal degree. Filtering by adjacency and nonmembership gives the outside-neighbor set.",
+      "dependencies": "The neighbor counts use finite-set filters of the host universe, and the natural cutoff is reused in each local polynomial factor.",
+      "hypotheses": "Internal degree is a natural number. The first branch applies at zero and one, so the natural subtraction there agrees with ordinary subtraction.",
+      "nonvacuity": "A singleton core at the center of a three-leaf star has three available neighbors and meets the cutoff.",
+      "quantifiers": "For each eligible core and each of its vertices the degrees count adjacent host vertices, and the cutoff depends on that vertex alone.",
+      "scope_and_credit": "These local definitions specify the closed formula of the registered counting problem. The source gives the component decomposition that motivates it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A cutoff greater than the available count makes the local sum empty. A zero cutoff includes the constant term of the factor.",
+      "clause": "binomial-product-coefficient",
+      "conclusion": "The right side extracts the degree corresponding to the layer size from the sum of the small-layer polynomial and the products of local binomial factors. The main proposition equates it with the component count.",
+      "definitions": "The filtered range includes both summation endpoints. The binomial coefficient chooses the specified number of outside neighbors and the power of the indeterminate records that number.",
+      "dependencies": "The expression uses Mathlib natural binomial coefficients, finite sums and products, and natural-coefficient polynomial arithmetic and extraction.",
+      "hypotheses": "All neighbor counts and polynomial coefficients are natural numbers, and the host and each core are finite.",
+      "nonvacuity": "The singleton core at the center of a three-leaf star contributes a degree-three term with coefficient one.",
+      "quantifiers": "For each core the product runs over all its vertices, with the local sum ranging over natural choice counts between the cutoff and the available-neighbor count.",
+      "scope_and_credit": "Section seven asks for the closed count. The frozen coefficient formula is credited in the saved references to the recorded Trureturing solution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-vertex host has no size-two layer vertices. The correction polynomial has no terms beyond degree two.",
+      "clause": "small-layers",
+      "conclusion": "The correction gives one component at size zero and one, and one at size two exactly when the host has at least two vertices.",
+      "definitions": "The constant and linear coefficients are one, and the quadratic coefficient is the indicator that the host has at least two vertices.",
+      "dependencies": "The correction uses finite type cardinality and the constants and indeterminate of the natural-coefficient polynomial ring.",
+      "hypotheses": "The host is nonempty and connected by the tree hypothesis. A two-element configuration can only exist when the host contains two distinct vertices.",
+      "nonvacuity": "For the two-vertex tree the size-two layer has exactly the full vertex set as its sole configuration.",
+      "quantifiers": "The small-layer correction depends only on the size of the host vertex type and applies uniformly to all natural layer sizes.",
+      "scope_and_credit": "The paper treats the small feasible tree layers as connected. The frozen indicator states the degenerate one-vertex case explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Infeasible sizes, including every size above the host order, are represented by the empty induced graph. Size zero is feasible.",
+      "clause": "components-and-infeasible-ranks",
+      "conclusion": "The equality counts an isolated layer vertex as one component and assigns zero components to a layer with an empty vertex type.",
+      "definitions": "The connected-component type is the set of reachability classes in the layer graph. Its natural cardinality gives the count of classes.",
+      "dependencies": "The count uses Mathlib connected components and natural cardinality with the previously defined induced layer.",
+      "hypotheses": "The layer has finitely many vertices because configurations are finite subsets of a finite host. No positive order of the layer is imposed.",
+      "nonvacuity": "A one-vertex host gives a single layer vertex at size zero and an empty layer at size two.",
+      "quantifiers": "The number of connected components is taken once for every natural layer size, including those without configurations.",
+      "scope_and_credit": "The paper names feasible layers. The all-natural-size statement explicitly extends that convention by assigning zero at every infeasible size.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "275326714977c9b333e5ec005420b9c5bc78ae84543e17284a3246da50bfbb1a",
+  "repository": "lean4human/L4H-20261213-080512-6659-TreeMutualVisibilityLayerComponentCount",
+  "reviewer_operation": "site-review-zit9QegznAtDKZbmRcszAIc1KqKFamrZt2rQax_vWE8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paper defines mutual visibility and induced layers in section two and asks in the opening question of the last paragraph of section seven for closed counts of all components in each tree layer. The active-branch decomposition in section five describes the component of a chosen configuration and motivates the count. The frozen manuscript and target quantify over all finite nonempty trees and identify the count for every feasible layer size by an explicit coefficient. Each audited clause covers the relevant graph domain, visibility, cardinality, slides, core range, local cutoffs, coefficient operations, or boundary convention. The manuscript extends the count by zero on infeasible sizes and includes the degenerate one-vertex case. The remaining questions in the source paragraph have independent conclusions for general hosts.",
+  "source_digest": "46c696be5d168330db92451b14f58f1282f1d9d61d82fd13dcc215587d4f132e",
+  "target_id": "proposition"
+}
