@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $T$ be a finite nonempty simple undirected tree.",
+      "id": "tree-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (V : Type*) [Fintype V] [DecidableEq V] (H : SimpleGraph V), H.IsTree →\n    ∀ k : ℕ, Nat.card (MVTreeCount.Layer H k).ConnectedComponent =\n      (MVTreeCount.smallLayerPolynomial V + MVTreeCount.corePolynomial H).coeff k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $T$ be a finite nonempty simple undirected tree. A set $S\\subseteq V(T)$ is a mutual-visibility configuration if, for each pair of distinct vertices $u,v\\in S$, the unique $u$–$v$ path in $T$ has no internal vertex in $S$.",
+      "id": "mutual-visibility",
+      "lean_fragment": "def MVTreeCount.Visible (H : SimpleGraph V) (S : Finset V) : Prop :=\n  ∀ u ∈ S, ∀ v ∈ S, u ≠ v →\n    ∃ p : H.Walk u v, p.length = H.dist u v ∧\n      ∀ z ∈ p.support, z ∈ S → z = u ∨ z = v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $k\\ge 0$, the layer of size $k$ has all such $S$ of cardinality $k$ as vertices.",
+      "id": "layer-vertices",
+      "lean_fragment": "def MVTreeCount.Layer (H : SimpleGraph V) (k : ℕ) :\n    SimpleGraph {S : MVTreeCount.Configuration H // S.val.card = k} :=\n  (MVTreeCount.reconfiguration H).induce {S : MVTreeCount.Configuration H | S.val.card = k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two configurations $S$ and $S'$ are adjacent if $S\\setminus S'=\\{x\\}$ and $S'\\setminus S=\\{y\\}$ for adjacent host vertices $x,y$. This slides one token to an unoccupied neighbor and preserves mutual visibility.",
+      "id": "sliding-edges",
+      "lean_fragment": "def MVTreeCount.MixedMove (H : SimpleGraph V) (S T : Finset V) : Prop :=\n  S ≠ T ∧ ((S ∆ T).card = 1 ∨\n    ∃ x y, S \\ T = {x} ∧ T \\ S = {y} ∧ H.Adj x y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $[X^k]$ extracts the coefficient of $X^k$, and $K$ runs over all nonempty vertex sets inducing a connected subgraph of $T$. For $v\\in K$, let $N_T(v)$ be its neighbor set and put",
+      "id": "connected-core-index",
+      "lean_fragment": "abbrev MVTreeCount.ConnectedCore (H : SimpleGraph V) :=\n  {K : Set V // K.Nonempty ∧ (H.induce K).Preconnected}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "d_K(v)=|N_T(v)\\cap K|,\\qquad m_K(v)=|N_T(v)\\setminus K|,\\qquad\na_K(v)=\\begin{cases}\n3-d_K(v),&d_K(v)\\le 1,\\\\\n0,&d_K(v)\\ge 2.\n\\end{cases}",
+      "id": "degrees-and-attachment-minimum",
+      "lean_fragment": "noncomputable def MVTreeCount.coreDegree [Fintype V] (H : SimpleGraph V)\n    (K : Set V) (v : K) : ℕ := by\n  classical\n  exact (Finset.univ.filter fun x => x ∈ K ∧ H.Adj v.val x).card\n\nnoncomputable def MVTreeCount.outsideNeighbors [Fintype V] (H : SimpleGraph V)\n    {K : Set V} (v : K) : Finset V := by\n  classical\n  exact Finset.univ.filter fun x => x ∉ K ∧ H.Adj v.val x\n\ndef MVTreeCount.attachmentMinimum (d : ℕ) : ℕ :=\n  if d ≤ 1 then 3 - d else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "[X^k]\\left(1+X+\\mathbf{1}_{\\{|V(T)|\\ge 2\\}}X^2+\n\\sum_{K}\\prod_{v\\in K}\\sum_{j=a_K(v)}^{m_K(v)}\n\\binom{m_K(v)}{j}X^j\\right).",
+      "id": "binomial-product-coefficient",
+      "lean_fragment": "noncomputable def MVTreeCount.coreFactor [Fintype V] (H : SimpleGraph V)\n    {K : Set V} (v : K) : Polynomial ℕ :=\n  let m := (MVTreeCount.outsideNeighbors H v).card\n  ∑ j ∈ (Finset.range (m + 1)).filter (fun j =>\n    MVTreeCount.attachmentMinimum (MVTreeCount.coreDegree H K v) ≤ j),\n    Polynomial.C (m.choose j) * Polynomial.X ^ j\n\nnoncomputable def MVTreeCount.corePolynomial [Fintype V] (H : SimpleGraph V) :\n    Polynomial ℕ := by\n  classical\n  exact ∑ K : MVTreeCount.ConnectedCore H, ∏ v : K.val, MVTreeCount.coreFactor H v\n\nnoncomputable def MVTreeCount.smallLayerPolynomial (V : Type*) [Fintype V] :\n    Polynomial ℕ :=\n  1 + Polynomial.X + Polynomial.C (if 2 ≤ Fintype.card V then 1 else 0) * Polynomial.X ^ 2\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type*) [Fintype V] [DecidableEq V] (H : SimpleGraph V), H.IsTree →\n    ∀ k : ℕ, Nat.card (MVTreeCount.Layer H k).ConnectedComponent =\n      (MVTreeCount.smallLayerPolynomial V + MVTreeCount.corePolynomial H).coeff k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "[X^k]\\left(1+X+\\mathbf{1}_{\\{|V(T)|\\ge 2\\}}X^2+\n\\sum_{K}\\prod_{v\\in K}\\sum_{j=a_K(v)}^{m_K(v)}\n\\binom{m_K(v)}{j}X^j\\right).",
+      "id": "small-layers",
+      "lean_fragment": "noncomputable def MVTreeCount.smallLayerPolynomial (V : Type*) [Fintype V] :\n    Polynomial ℕ :=\n  1 + Polynomial.X + Polynomial.C (if 2 ≤ Fintype.card V then 1 else 0) * Polynomial.X ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each isolated configuration counts as one component. The paper names layers for feasible sizes. In the formula, any size with no configurations is treated as an empty graph and contributes zero components.",
+      "id": "components-and-infeasible-ranks",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (V : Type*) [Fintype V] [DecidableEq V] (H : SimpleGraph V), H.IsTree →\n    ∀ k : ℕ, Nat.card (MVTreeCount.Layer H k).ConnectedComponent =\n      (MVTreeCount.smallLayerPolynomial V + MVTreeCount.corePolynomial H).coeff k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5374847c809058ad35552814b4e186a3e64b7b72",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition specifies the count by taking the coefficient at the layer size of a polynomial built from connected vertex sets and choices of outside neighbors. It includes the empty-configuration layer and assigns zero to every size with no configuration.",
+      "credit": "Julián A. Fresán-Figueroa, Ilán A. Goldfeder and Aldo Lozano-Piña posed the question and proved the active-branch decomposition. The frozen references credit the recorded coefficient formula and its formal proof to Trureturing.",
+      "motivation": "The authors’ active-branch decomposition describes the connected component containing a fixed mutual-visibility configuration. Their concluding question asks for a closed formula for the total number of components in each fixed-size layer of a finite tree.",
+      "statement": "Can the active-branch decomposition yield a closed formula for the number of connected components of each fixed-cardinality mutual-visibility layer of a finite tree? Prove the following formula for the layer of size $k$ of $T$.\n\n$$\n[X^k]\\left(1+X+\\mathbf{1}_{\\{|V(T)|\\ge 2\\}}X^2+\n\\sum_{K}\\prod_{v\\in K}\\sum_{j=a_K(v)}^{m_K(v)}\n\\binom{m_K(v)}{j}X^j\\right).\n$$\n\nHere $[X^k]$ extracts the coefficient of $X^k$, and $K$ runs over all nonempty vertex sets inducing a connected subgraph of $T$. For $v\\in K$, let $N_T(v)$ be its neighbor set and put\n\n$$\nd_K(v)=|N_T(v)\\cap K|,\\qquad m_K(v)=|N_T(v)\\setminus K|,\\qquad\na_K(v)=\\begin{cases}\n3-d_K(v),&d_K(v)\\le 1,\\\\\n0,&d_K(v)\\ge 2.\n\\end{cases}\n$$\n\nA sum with lower limit above its upper limit is zero. The indicator equals one when $T$ has at least two vertices and zero otherwise.",
+      "title": "Connected component counts of mutual-visibility layers in trees"
+    },
+    "zh": {
+      "contribution": "冻结命题从遍历连通顶点集及其外部邻点选择所得的多项式中，提取与层大小对应次数的系数。命题纳入空构型所在的层，并规定没有可行构型的层计为零。",
+      "credit": "原问题和活跃分支分解归于 Julián A. Fresán-Figueroa、Ilán A. Goldfeder 与 Aldo Lozano-Piña。冻结引文将系数公式及其形式化证明归于 Trureturing。",
+      "motivation": "论文的活跃分支分解描述了给定互可见构型所在的连通分支。作者在结语中询问能否由此给出有限树每个固定基数层的连通分支总数的闭式公式。",
+      "statement": "能否利用活跃分支分解，求出有限树的各个固定基数互可见层的连通分支数？证明树 $T$ 的大小为 $k$ 的层的连通分支数由下式给出。\n\n$$\n[X^k]\\left(1+X+\\mathbf{1}_{\\{|V(T)|\\ge 2\\}}X^2+\n\\sum_{K}\\prod_{v\\in K}\\sum_{j=a_K(v)}^{m_K(v)}\n\\binom{m_K(v)}{j}X^j\\right).\n$$\n\n其中 $[X^k]$ 表示提取 $X^k$ 的系数，$K$ 遍历在 $T$ 中诱导出连通子图的所有非空顶点集。对 $v\\in K$，记 $N_T(v)$ 为其邻点集，并令\n\n$$\nd_K(v)=|N_T(v)\\cap K|,\\qquad m_K(v)=|N_T(v)\\setminus K|,\\qquad\na_K(v)=\\begin{cases}\n3-d_K(v),&d_K(v)\\le 1,\\\\\n0,&d_K(v)\\ge 2.\n\\end{cases}\n$$\n\n下限大于上限时，内层和为零。当 $T$ 至少有两个顶点时，指示量取一，否则取零。",
+      "title": "树的互可见层的连通分支数"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-080512-6659-TreeMutualVisibilityLayerComponentCount",
+  "review_scope": {
+    "boundary_cases": "The empty configuration produces a one-vertex layer at size zero. The size-two correction is absent for the one-vertex tree. Empty layers contribute zero and isolated vertices contribute one component each.",
+    "correspondence": {
+      "conclusion": "For every tree and layer size the number of connected components equals the corresponding coefficient of the stated polynomial, including the corrections for sizes zero, one and two.",
+      "correspondence": "The shortest-walk condition is the tree path condition, and equal cardinalities remove addition and deletion from adjacency. The finite filtered binomial sums encode the stated local cutoffs and choices.",
+      "definitions": "The layer uses mutually visible finite subsets and induced sliding adjacency. Nonempty connected cores supply locally constrained selections from outside-neighbor sets.",
+      "hypotheses": "The host is a finite, nonempty, simple, undirected tree. Each layer size is a natural number and each configuration in that layer has exactly that size.",
+      "reviewer": "site-review-Fi158JQ2TC8jOaIAP4OIR_Kzq-TiZnkuZ6N998fteRU",
+      "scope": "The formula answers the tree count question on its full feasible range and explicitly gives zero at infeasible sizes. The general-host questions in the same paragraph are separate.",
+      "source_statement": "The opening question of the final paragraph of section seven asks for closed layer-component counts in trees using the active-branch decomposition of Theorem Five point Five."
+    },
+    "dependencies": "The source uses its fixed-cardinality layer definition and the active-branch decomposition. The target uses Mathlib graph walks, induces layers, counts connected components and extracts a coefficient from a natural-coefficient polynomial.",
+    "domains": "Host vertices lie in a finite type. Configurations are finite vertex sets. Layer sizes, neighbor counts and polynomial coefficients are natural numbers. Core indices are nonempty subsets inducing connected subgraphs.",
+    "nonvacuity": "A singleton host realizes sizes zero and one, the two-vertex tree realizes size two, and the three-leaf star has a size-three configuration of its three leaves.",
+    "preparer": "site-publication-5374847c809058ad35552814b4e186a3e64b7b72",
+    "reviewer": "site-review-Fi158JQ2TC8jOaIAP4OIR_Kzq-TiZnkuZ6N998fteRU",
+    "source_sha256": "351c39ddd12d3f2ec2b6349aef47e254989d71c7b5d6442f5ebcc3426f7a2717",
+    "target_digest": "060265e611d853568b239c23d9a00c0a5ecfe01fe583d59c90c67f9ca9ba6e3a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Julián A. Fresán-Figueroa",
+      "Ilán A. Goldfeder",
+      "Aldo Lozano-Piña"
+    ],
+    "locator": "Section seven, final paragraph, opening question about using the active-branch decomposition to count the components of layers in trees.",
+    "path": "README.md",
+    "prior_credit": "Fresán-Figueroa, Goldfeder and Lozano-Piña describe the connected component of a given configuration through the active-branch decomposition. Trureturing gives the coefficient formula for the total count by indexing all components using connected cores and neighbor choices.",
+    "revision": "5374847c809058ad35552814b4e186a3e64b7b72",
+    "sha256": "351c39ddd12d3f2ec2b6349aef47e254989d71c7b5d6442f5ebcc3426f7a2717"
+  },
+  "source_digest": "351c39ddd12d3f2ec2b6349aef47e254989d71c7b5d6442f5ebcc3426f7a2717",
+  "sources": {
+    "README.md": {
+      "sha256": "351c39ddd12d3f2ec2b6349aef47e254989d71c7b5d6442f5ebcc3426f7a2717"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped symmDiff BigOperators\n\nvariable {V : Type*} [DecidableEq V]\n\ndef MVTreeCount.Visible (H : SimpleGraph V) (S : Finset V) : Prop :=\n  ∀ u ∈ S, ∀ v ∈ S, u ≠ v →\n    ∃ p : H.Walk u v, p.length = H.dist u v ∧\n      ∀ z ∈ p.support, z ∈ S → z = u ∨ z = v\n\ndef MVTreeCount.MixedMove (H : SimpleGraph V) (S T : Finset V) : Prop :=\n  S ≠ T ∧ ((S ∆ T).card = 1 ∨\n    ∃ x y, S \\ T = {x} ∧ T \\ S = {y} ∧ H.Adj x y)\n\nabbrev MVTreeCount.Configuration (H : SimpleGraph V) :=\n  {S : Finset V // MVTreeCount.Visible H S}\n\nprivate theorem MVTreeCount.mixedMove_symm {H : SimpleGraph V} {S T : Finset V}\n    (h : MVTreeCount.MixedMove H S T) : MVTreeCount.MixedMove H T S := by\n  refine ⟨h.1.symm, ?_⟩\n  rcases h.2 with h | ⟨x, y, hxy, hyx, hAdj⟩\n  · exact Or.inl (by simpa [symmDiff_comm] using h)\n  · exact Or.inr ⟨y, x, hyx, hxy, hAdj.symm⟩\n\ndef MVTreeCount.reconfiguration (H : SimpleGraph V) :\n    SimpleGraph (MVTreeCount.Configuration H) where\n  Adj S T := MVTreeCount.MixedMove H S.val T.val\n  symm := ⟨fun _ _ h => MVTreeCount.mixedMove_symm h⟩\n  loopless := ⟨fun _ h => h.1 rfl⟩\n\ndef MVTreeCount.Layer (H : SimpleGraph V) (k : ℕ) :\n    SimpleGraph {S : MVTreeCount.Configuration H // S.val.card = k} :=\n  (MVTreeCount.reconfiguration H).induce {S : MVTreeCount.Configuration H | S.val.card = k}\n\nabbrev MVTreeCount.ConnectedCore (H : SimpleGraph V) :=\n  {K : Set V // K.Nonempty ∧ (H.induce K).Preconnected}\n\nnoncomputable def MVTreeCount.coreDegree [Fintype V] (H : SimpleGraph V)\n    (K : Set V) (v : K) : ℕ := by\n  classical\n  exact (Finset.univ.filter fun x => x ∈ K ∧ H.Adj v.val x).card\n\nnoncomputable def MVTreeCount.outsideNeighbors [Fintype V] (H : SimpleGraph V)\n    {K : Set V} (v : K) : Finset V := by\n  classical\n  exact Finset.univ.filter fun x => x ∉ K ∧ H.Adj v.val x\n\ndef MVTreeCount.attachmentMinimum (d : ℕ) : ℕ :=\n  if d ≤ 1 then 3 - d else 0\n\nnoncomputable def MVTreeCount.coreFactor [Fintype V] (H : SimpleGraph V)\n    {K : Set V} (v : K) : Polynomial ℕ :=\n  let m := (MVTreeCount.outsideNeighbors H v).card\n  ∑ j ∈ (Finset.range (m + 1)).filter (fun j =>\n    MVTreeCount.attachmentMinimum (MVTreeCount.coreDegree H K v) ≤ j),\n    Polynomial.C (m.choose j) * Polynomial.X ^ j\n\nnoncomputable def MVTreeCount.corePolynomial [Fintype V] (H : SimpleGraph V) :\n    Polynomial ℕ := by\n  classical\n  exact ∑ K : MVTreeCount.ConnectedCore H, ∏ v : K.val, MVTreeCount.coreFactor H v\n\nnoncomputable def MVTreeCount.smallLayerPolynomial (V : Type*) [Fintype V] :\n    Polynomial ℕ :=\n  1 + Polynomial.X + Polynomial.C (if 2 ≤ Fintype.card V then 1 else 0) * Polynomial.X ^ 2\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type*) [Fintype V] [DecidableEq V] (H : SimpleGraph V), H.IsTree →\n    ∀ k : ℕ, Nat.card (MVTreeCount.Layer H k).ConnectedComponent =\n      (MVTreeCount.smallLayerPolynomial V + MVTreeCount.corePolynomial H).coeff k\n",
+    "state": "preparing",
+    "target_digest": "060265e611d853568b239c23d9a00c0a5ecfe01fe583d59c90c67f9ca9ba6e3a"
+  },
+  "target_id": "proposition"
+}
