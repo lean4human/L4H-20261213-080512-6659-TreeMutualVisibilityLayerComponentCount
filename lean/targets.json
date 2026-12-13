@@ -9,5 +9,35 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-080512-6659-TreeMutualVisibilityLayerComponentCount",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "2084c40c6a556c4ae2a5007911870ef374a9390a9254e2a2b70cb336274df482",
+      "source": {
+        "revision": "d1d66da5232c7816bb119bb17c84871d4148af38",
+        "path": "README.md",
+        "sha256": "46c696be5d168330db92451b14f58f1282f1d9d61d82fd13dcc215587d4f132e",
+        "authors": [
+          "Julián A. Fresán-Figueroa",
+          "Ilán A. Goldfeder",
+          "Aldo Lozano-Piña"
+        ],
+        "locator": "Section seven, final paragraph, opening question about using the active-branch decomposition to count the components of layers in trees.",
+        "prior_credit": "Fresán-Figueroa, Goldfeder and Lozano-Piña describe the connected component of a given configuration through the active-branch decomposition. Trureturing gives the coefficient formula for the total count by indexing all components using connected cores and neighbor choices."
+      },
+      "reading": {
+        "en": {
+          "statement": "Can the active-branch decomposition yield a closed formula for the number of connected components of each fixed-cardinality mutual-visibility layer of a finite tree? Prove the following formula for the layer of size $k$ of $T$.\n\n$$\n[X^k]\\left(1+X+\\mathbf{1}_{\\{|V(T)|\\ge 2\\}}X^2+\n\\sum_{K}\\prod_{v\\in K}\\sum_{j=a_K(v)}^{m_K(v)}\n\\binom{m_K(v)}{j}X^j\\right).\n$$\n\nHere $[X^k]$ extracts the coefficient of $X^k$, and $K$ runs over all nonempty vertex sets inducing a connected subgraph of $T$. For $v\\in K$, let $N_T(v)$ be its neighbor set and put\n\n$$\nd_K(v)=|N_T(v)\\cap K|,\\qquad m_K(v)=|N_T(v)\\setminus K|,\\qquad\na_K(v)=\\begin{cases}\n3-d_K(v),&d_K(v)\\le 1,\\\\\n0,&d_K(v)\\ge 2.\n\\end{cases}\n$$\n\nA sum with lower limit above its upper limit is zero. The indicator equals one when $T$ has at least two vertices and zero otherwise.",
+          "title": "Connected component counts of mutual-visibility layers in trees",
+          "value": "The formula obtains the count directly from the host tree and the layer size. Its factors enumerate choices of neighbors outside connected cores, including the attachment requirements at core leaves and singleton cores."
+        },
+        "zh": {
+          "statement": "能否利用活跃分支分解，求出有限树的各个固定基数互可见层的连通分支数？证明树 $T$ 的大小为 $k$ 的层的连通分支数由下式给出。\n\n$$\n[X^k]\\left(1+X+\\mathbf{1}_{\\{|V(T)|\\ge 2\\}}X^2+\n\\sum_{K}\\prod_{v\\in K}\\sum_{j=a_K(v)}^{m_K(v)}\n\\binom{m_K(v)}{j}X^j\\right).\n$$\n\n其中 $[X^k]$ 表示提取 $X^k$ 的系数，$K$ 遍历在 $T$ 中诱导出连通子图的所有非空顶点集。对 $v\\in K$，记 $N_T(v)$ 为其邻点集，并令\n\n$$\nd_K(v)=|N_T(v)\\cap K|,\\qquad m_K(v)=|N_T(v)\\setminus K|,\\qquad\na_K(v)=\\begin{cases}\n3-d_K(v),&d_K(v)\\le 1,\\\\\n0,&d_K(v)\\ge 2.\n\\end{cases}\n$$\n\n下限大于上限时，内层和为零。当 $T$ 至少有两个顶点时，指示量取一，否则取零。",
+          "title": "树的互可见层的连通分支数",
+          "value": "该公式直接由宿主树和层的大小给出连通分支数。各因子枚举连通核心外的邻点选择，并纳入核心叶点以及单点核心的连接数要求。"
+        }
+      }
+    }
+  }
 }
