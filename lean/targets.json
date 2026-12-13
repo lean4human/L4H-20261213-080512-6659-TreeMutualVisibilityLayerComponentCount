@@ -13,11 +13,11 @@
     "proposition": {
       "kind": "open-question",
       "state": "preparing",
-      "target_digest": "2084c40c6a556c4ae2a5007911870ef374a9390a9254e2a2b70cb336274df482",
+      "target_digest": "060265e611d853568b239c23d9a00c0a5ecfe01fe583d59c90c67f9ca9ba6e3a",
       "source": {
-        "revision": "d1d66da5232c7816bb119bb17c84871d4148af38",
+        "revision": "5374847c809058ad35552814b4e186a3e64b7b72",
         "path": "README.md",
-        "sha256": "46c696be5d168330db92451b14f58f1282f1d9d61d82fd13dcc215587d4f132e",
+        "sha256": "351c39ddd12d3f2ec2b6349aef47e254989d71c7b5d6442f5ebcc3426f7a2717",
         "authors": [
           "Julián A. Fresán-Figueroa",
           "Ilán A. Goldfeder",
