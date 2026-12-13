@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "2084c40c6a556c4ae2a5007911870ef374a9390a9254e2a2b70cb336274df482",
-      "source": {
-        "revision": "d1d66da5232c7816bb119bb17c84871d4148af38",
-        "path": "README.md",
-        "sha256": "46c696be5d168330db92451b14f58f1282f1d9d61d82fd13dcc215587d4f132e",
-        "authors": [
-          "Julián A. Fresán-Figueroa",
-          "Ilán A. Goldfeder",
-          "Aldo Lozano-Piña"
-        ],
-        "locator": "Section seven, final paragraph, opening question about using the active-branch decomposition to count the components of layers in trees.",
-        "prior_credit": "Fresán-Figueroa, Goldfeder and Lozano-Piña describe the connected component of a given configuration through the active-branch decomposition. Trureturing gives the coefficient formula for the total count by indexing all components using connected cores and neighbor choices."
-      },
       "reading": {
         "en": {
           "statement": "Can the active-branch decomposition yield a closed formula for the number of connected components of each fixed-cardinality mutual-visibility layer of a finite tree? Prove the following formula for the layer of size $k$ of $T$.\n\n$$\n[X^k]\\left(1+X+\\mathbf{1}_{\\{|V(T)|\\ge 2\\}}X^2+\n\\sum_{K}\\prod_{v\\in K}\\sum_{j=a_K(v)}^{m_K(v)}\n\\binom{m_K(v)}{j}X^j\\right).\n$$\n\nHere $[X^k]$ extracts the coefficient of $X^k$, and $K$ runs over all nonempty vertex sets inducing a connected subgraph of $T$. For $v\\in K$, let $N_T(v)$ be its neighbor set and put\n\n$$\nd_K(v)=|N_T(v)\\cap K|,\\qquad m_K(v)=|N_T(v)\\setminus K|,\\qquad\na_K(v)=\\begin{cases}\n3-d_K(v),&d_K(v)\\le 1,\\\\\n0,&d_K(v)\\ge 2.\n\\end{cases}\n$$\n\nA sum with lower limit above its upper limit is zero. The indicator equals one when $T$ has at least two vertices and zero otherwise.",
@@ -37,7 +23,45 @@
           "title": "树的互可见层的连通分支数",
           "value": "该公式直接由宿主树和层的大小给出连通分支数。各因子枚举连通核心外的邻点选择，并纳入核心叶点以及单点核心的连接数要求。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The empty configuration produces a one-vertex layer at size zero. The size-two correction is absent for the one-vertex tree. Empty layers contribute zero and isolated vertices contribute one component each.",
+        "correspondence": {
+          "conclusion": "For every tree and layer size the number of connected components equals the corresponding coefficient of the stated polynomial, including the corrections for sizes zero, one and two.",
+          "correspondence": "The shortest-walk condition is the tree path condition, and equal cardinalities remove addition and deletion from adjacency. The finite filtered binomial sums encode the stated local cutoffs and choices.",
+          "definitions": "The layer uses mutually visible finite subsets and induced sliding adjacency. Nonempty connected cores supply locally constrained selections from outside-neighbor sets.",
+          "hypotheses": "The host is a finite, nonempty, simple, undirected tree. Each layer size is a natural number and each configuration in that layer has exactly that size.",
+          "reviewer": "site-review-zit9QegznAtDKZbmRcszAIc1KqKFamrZt2rQax_vWE8",
+          "scope": "The formula answers the tree count question on its full feasible range and explicitly gives zero at infeasible sizes. The general-host questions in the same paragraph are separate.",
+          "source_statement": "The opening question of the final paragraph of section seven asks for closed layer-component counts in trees using the active-branch decomposition of Theorem Five point Five."
+        },
+        "dependencies": "The source uses its fixed-cardinality layer definition and the active-branch decomposition. The target uses Mathlib graph walks, induces layers, counts connected components and extracts a coefficient from a natural-coefficient polynomial.",
+        "domains": "Host vertices lie in a finite type. Configurations are finite vertex sets. Layer sizes, neighbor counts and polynomial coefficients are natural numbers. Core indices are nonempty subsets inducing connected subgraphs.",
+        "evidence": {
+          "audit_sha256": "fd59348ef285c45ffd2a9e66c7f9dae6824cf81683ba00e6181c0a2ccbab4c59",
+          "owner_pull_request": 1,
+          "proposal_sha256": "275326714977c9b333e5ec005420b9c5bc78ae84543e17284a3246da50bfbb1a"
+        },
+        "nonvacuity": "A singleton host realizes sizes zero and one, the two-vertex tree realizes size two, and the three-leaf star has a size-three configuration of its three leaves.",
+        "preparer": "site-publication-d1d66da5232c7816bb119bb17c84871d4148af38",
+        "reviewer": "site-review-zit9QegznAtDKZbmRcszAIc1KqKFamrZt2rQax_vWE8",
+        "source_sha256": "46c696be5d168330db92451b14f58f1282f1d9d61d82fd13dcc215587d4f132e",
+        "target_digest": "2084c40c6a556c4ae2a5007911870ef374a9390a9254e2a2b70cb336274df482"
+      },
+      "source": {
+        "authors": [
+          "Julián A. Fresán-Figueroa",
+          "Ilán A. Goldfeder",
+          "Aldo Lozano-Piña"
+        ],
+        "locator": "Section seven, final paragraph, opening question about using the active-branch decomposition to count the components of layers in trees.",
+        "path": "README.md",
+        "prior_credit": "Fresán-Figueroa, Goldfeder and Lozano-Piña describe the connected component of a given configuration through the active-branch decomposition. Trureturing gives the coefficient formula for the total count by indexing all components using connected cores and neighbor choices.",
+        "revision": "d1d66da5232c7816bb119bb17c84871d4148af38",
+        "sha256": "46c696be5d168330db92451b14f58f1282f1d9d61d82fd13dcc215587d4f132e"
+      },
+      "state": "ready",
+      "target_digest": "2084c40c6a556c4ae2a5007911870ef374a9390a9254e2a2b70cb336274df482"
     }
   }
 }
